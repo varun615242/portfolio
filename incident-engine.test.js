@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),{triage}=require('./incident-engine');
+const base={category:'api-error',environment:'production',affected:20,duration:30,evidence:'Synthetic requests failed'};
+assert.equal(triage(base).severity,'SEV1');
+assert.equal(triage({...base,affected:9,duration:10}).severity,'SEV3');
+assert.equal(triage({...base,affected:10,duration:5}).severity,'SEV2');
+assert.equal(triage({...base,environment:'test',affected:99}).severity,'SEV4');
+assert.equal(triage({...base,affected:101}).ok,false);
+assert.equal(triage({...base,duration:-1}).ok,false);
+assert.equal(triage({...base,affected:''}).ok,false);
+assert.equal(triage({...base,category:'__proto__'}).ok,false);
+assert.equal(triage({...base,category:'data-quality'}).team,'Data operations');
+assert.match(triage(base).review,/Human approval/);
+assert.equal(triage({...base,evidence:'x'.repeat(2500)}).summary.length,2000);
+console.log('11 synthetic triage tests passed.');

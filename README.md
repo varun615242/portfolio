@@ -1,69 +1,35 @@
-# Varun Pothurajula | Software Engineering Portfolio
+# Software engineering portfolio
 
-[Live portfolio](https://varun615242.github.io/portfolio/) · [Resume](https://drive.google.com/file/d/1xhyIPhutYNZJPkXQntO4_Z9djL7HLrzI/view) · [LinkedIn](https://www.linkedin.com/in/varun-pothurajula/)
+Responsive static portfolio with cinematic dark/red theme, optional light mode, CSS perspective/tilt effects, scroll reveals, and filterable project cards.
 
-Responsive professional portfolio of a 2026 Computer Science and Engineering graduate based in Hyderabad, India, with internship experience in enterprise software, logistics applications and applied AI.
-
-## Professional experience
-
-| Organization | Role | Period |
-| --- | --- | --- |
-| FedEx ACC | Software Engineer Intern | Apr–Jul 2026 |
-| Mahindra Logistics | IT Intern | Apr–Jun 2025 |
-| Singareni Collieries Company Limited | Industrial Trainee | Dec 2022–May 2023 |
-
-## Projects
-
-1. Pickup Inquiry Tool — Angular, RxJS, REST APIs.
-2. P&D AI Assistant — incident investigation and remediation guidance.
-3. Smart Food Donation & Distribution Agent — React, Flask, MySQL, JWT, scikit-learn.
-4. Supply Planning Portal — Python, Flask, SQL, JavaScript.
-5. CIBIL Score & Loan Approval Predictor — Python and machine learning.
-
-Enterprise project descriptions are public summaries, not disclosures of internal source code or data.
-
-## Education
-
-- B.E. Computer Science and Engineering, CBIT, 2023–2026 — CGPA 9.05/10.
-- Diploma in Computer Engineering, Singareni Collieries Polytechnic, 2020–2023 — GPA 9.8/10.
-
-## Website architecture
-
-Static HTML5 and CSS3, with semantic markup, CSS Grid, Flexbox, responsive media queries, system-based dark mode, keyboard focus indicators and SEO metadata. No backend, database, framework installation or build dependencies are required for this website.
-
-## Repository structure
-
-```text
-portfolio/
-├── index.html
-├── styles.css
-├── varun_img.png
-├── resume.html
-└── README.md
-```
-
-The resume page redirects legacy visitors to the current Google Drive resume. Both main website resume links point directly to Google Drive.
+- [Live portfolio](https://varun615242.github.io/portfolio/)
+- [Public resume](https://varun615242.github.io/portfolio/resume-public.html)
+- [Case studies and engineering notes](https://varun615242.github.io/portfolio/case-studies.html)
+- [Incident Triage Lab](https://varun615242.github.io/portfolio/incident-lab.html)
 
 ## Run locally
 
 ```bash
-git clone https://github.com/varun615242/portfolio.git
-cd portfolio
 python -m http.server 8000
 ```
 
-Open http://localhost:8000 in a browser.
+Open http://localhost:8000 in your browser. No frontend build is needed.
 
-## Deployment
+## Interactive incident lab
 
-GitHub Pages hosts the static website from the main branch. Changes committed to main trigger the configured Pages build and deployment workflow. Check the Actions tab for deployment status.
+```bash
+node incident-engine.test.js
+```
 
-## Maintenance
+The lab is an original synthetic, deterministic agent-workflow prototype: validate input → retrieve a sample runbook → score impact and duration → require human review. It does not use real client data, LLM services or production credentials. No remote actions are executed. A JSON report can be downloaded locally.
 
-Update professional content in index.html and visual styling in styles.css. Keep resume links synchronized with the current public resume. Test navigation, mobile layout, keyboard access and external links before publishing.
+## Maintainer notes
 
-## Contact
+- `index.html`: responsive homepage, project gallery, theme preference and section navigation.
+- `case-studies.html`: public conceptual architecture, project summaries and technical notes.
+- `incident-lab.html`, `incident-engine.js`, `incident-engine.test.js`: synthetic demonstration and automated tests.
+- `resume-public.html`: printable public resume without private phone number.
+- `varun_img.png`: original profile portrait.
+- `robots.txt`, `sitemap.xml`: search engine discovery.
 
-- Email: varun.pothurajuladi@gmail.com
-- GitHub: https://github.com/varun615242
-- LinkedIn: https://www.linkedin.com/in/varun-pothurajula/
+GitHub Pages publishes from the main branch. Use the Actions tab to check deployment. Confidential source code and enterprise data are not posted.
